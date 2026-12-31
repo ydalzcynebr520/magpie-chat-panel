@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="chat-token" content="__CHAT_TOKEN__">
+<title>聊天</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar" aria-label="聊天窗口列表">
+    <div class="side-head">
+      <div class="brand"><img src="icon.svg" alt=""><span class="brand-name">聊天</span><span class="brand-tag">Magpie</span></div>
+      <button id="new-chat" class="new-chat-btn" type="button" title="新会话">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>新会话</span>
+      </button>
+    </div>
+    <div id="conv-list" class="conv-list" role="list"></div>
+    <div class="side-foot"><span class="side-foot-dot"></span><span>已保存到服务器</span><span id="conv-count"></span></div>
+  </aside>
+  <main id="main">
+    <header id="topbar">
+      <button id="toggle-side" class="icon-btn" type="button" title="显示 / 隐藏聊天窗口列表" aria-label="显示 / 隐藏聊天窗口列表">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      </button>
+      <div class="selectors">
+        <label class="field"><span>供应商</span><select id="provider-select" title="供应商" aria-label="供应商"></select></label>
+        <label class="field"><span>模型</span><select id="model-select" title="模型" aria-label="模型"></select></label>
+        <label class="field" id="effort-field" hidden><span>思考</span><select id="effort-select" title="思考强度" aria-label="思考强度"></select></label>
+      </div>
+      <div class="spacer"></div>
+      <button id="tools-toggle" class="ghost-btn tools-toggle" type="button" title="Magpie 工具：允许模型访问和编辑 Magpie 内容" aria-pressed="true"><span class="tool-dot"></span>Magpie 工具</button>
+      <button id="voice-toggle" class="ghost-btn tools-toggle voice-toggle" type="button" title="小爱 AIVS 新回复自动播放语音" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <span>自动播放</span>
+      </button>
+      <span id="save-state" class="save-state" aria-live="polite"></span>
+      <button id="save-chat" class="ghost-btn" type="button" title="保存当前聊天窗口">保存</button>
+    </header>
+    <div id="notice" class="notice" hidden></div>
+    <section id="messages" class="messages" aria-live="polite"></section>
+    <footer id="composer">
+      <div class="composer-wrap">
+        <div class="composer-inner">
+          <textarea id="input" rows="1" placeholder="输入消息，向模型提问或让它帮你做事…" aria-label="输入消息"></textarea>
+          <div class="composer-bar">
+            <span class="composer-model" id="composer-model"></span>
+            <span class="composer-spacer"></span>
+            <button id="send" class="send-btn" type="button" title="发送" aria-label="发送"></button>
+          </div>
+        </div>
+        <div class="composer-hint" id="composer-hint">Enter 发送 · Shift+Enter 换行 · Esc 停止生成</div>
+      </div>
+    </footer>
+  </main>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>
