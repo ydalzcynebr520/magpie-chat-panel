@@ -19,7 +19,16 @@ docker exec magpie magpie plugin add --yes /config/magpie/local-plugins/magpie-c
 docker exec magpie magpie plugin list
 ```
 
-安装后刷新后台，侧边栏 Plugins 组出现「聊天」标签页。
+也可以直接从 GitHub 仓库安装：
+
+```bash
+docker exec magpie magpie plugin add github:ydalzcynebr520/magpie-chat-panel
+docker exec magpie magpie plugin list
+```
+
+本仓库已按 Magpie 官方插件上架说明准备：仓库根目录包含 `package.json` 与 `LICENSE`，并带有 `magpie-plugin` GitHub topic；几分钟内可在 Magpie 的「插件 → 发现 → 非官方插件 · GitHub」中看到，也可通过 `https://usemagpie.ai/p/github/ydalzcynebr520/magpie-chat-panel` 打开详情。
+
+安装后刷新后台，侧边栏 Plugins 组出现「聊天」标签页。插件在未配置小爱 AIVS 服务的普通 Magpie 环境中仍可正常使用聊天、会话和 Magpie 工具；仅选择 `aivs-xiaoai/*` 模型时才需要本机 AIVS 登录服务。
 
 ## 目录结构
 
@@ -80,3 +89,7 @@ docker exec magpie magpie plugin list
 ```powershell
 node --test .\tests\server.test.mjs
 ```
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。

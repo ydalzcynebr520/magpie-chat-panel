@@ -1,10 +1,18 @@
 {
   "name": "magpie-chat-panel",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "在 magpie 窗口里加一个「聊天」页面：可选供应商与模型、流式对话、保存聊天窗口与多会话、小爱 AIVS 原声播放；接入 Magpie 工具，可在聊天里读取和编辑供应商、路由组、网关密钥、插件与设置。",
   "license": "MIT",
   "type": "module",
   "main": "./index.mjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ydalzcynebr520/magpie-chat-panel.git"
+  },
+  "homepage": "https://github.com/ydalzcynebr520/magpie-chat-panel",
+  "bugs": {
+    "url": "https://github.com/ydalzcynebr520/magpie-chat-panel/issues"
+  },
   "keywords": [
     "magpie",
     "magpie-page",
@@ -13,6 +21,11 @@
   ],
   "magpie": {
     "name": "聊天面板",
+    "icon": "https://raw.githubusercontent.com/ydalzcynebr520/magpie-chat-panel/main/assets/icon.svg",
+    "summary": {
+      "zh": "Magpie 后台聊天面板：供应商与模型选择、流式对话、会话保存、Magpie 真实读写工具和 AIVS 原声播放。",
+      "en": "Chat panel for Magpie admin: provider and model selection, streaming chat, saved conversations, Magpie read/write tools, and AIVS voice playback."
+    },
     "page": {
       "title": "Chat",
       "titles": {
